@@ -1,0 +1,195 @@
+@font-face { font-family: "Gilda Display"; src: url("fonts/GildaDisplay-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("fonts/Poppins-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("fonts/Poppins-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("fonts/Poppins-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+
+:root {
+  --lilac: #cbb6e8;
+  --lilac-light: #e6dcf4;
+  --paper: #fbf8fe;
+  --map-bg: #f6f1fb;
+  --ink: #2f2a36;
+  --plum: #4b2a63;
+  --route: #5c2f78;
+  --gold: #e0ac3e;
+  --gold-dark: #b98524;
+  --night: #2a2431;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: "Poppins", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--lilac);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; cursor: pointer; }
+
+/* ---------- header ---------- */
+.topbar {
+  display: flex; align-items: center; gap: 10px;
+  padding: calc(8px + var(--safe-t)) 12px 8px;
+  background: var(--lilac-light);
+  border-bottom: 1px solid #d6c7ec;
+  position: relative; z-index: 1000;
+}
+.emblem { border-radius: 50%; flex: none; }
+.titles { flex: 1; min-width: 0; }
+.titles h1 {
+  font-family: "Gilda Display", Georgia, serif; font-weight: 400;
+  text-transform: uppercase; letter-spacing: .04em;
+  font-size: clamp(18px, 5.4vw, 26px); line-height: 1.1; margin: 0;
+}
+.titles p { margin: 2px 0 0; font-size: 12px; color: var(--plum); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.icon-btn {
+  width: 40px; height: 40px; border-radius: 50%; border: none;
+  background: var(--gold); color: #4a3a2a; display: grid; place-items: center; flex: none;
+}
+.icon-btn svg { width: 24px; height: 24px; }
+
+/* ---------- map ---------- */
+#map { flex: 1; background: var(--map-bg); z-index: 1; }
+.leaflet-container { font-family: "Poppins", system-ui, sans-serif; background: var(--map-bg); }
+.leaflet-control-attribution { font-size: 10px; background: rgba(251,248,254,.85) !important; }
+.leaflet-bar a { color: var(--plum); }
+
+.st-marker {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--night); color: #fff; font-weight: 700; font-size: 16px;
+  display: grid; place-items: center;
+  border: 2.5px solid var(--gold); box-shadow: 0 0 0 3px #fff, 0 2px 6px rgba(0,0,0,.25);
+  transition: transform .15s;
+}
+.st-marker.done { background: var(--gold); color: var(--night); border-color: var(--night); }
+.st-marker.active { transform: scale(1.18); }
+.st-marker .tick { position: absolute; right: -6px; top: -6px; width: 16px; height: 16px; border-radius: 50%; background: #3f8f5a; color: #fff; font-size: 11px; display: none; place-items: center; box-shadow: 0 0 0 2px #fff; }
+.st-marker.done .tick { display: grid; }
+.st-name {
+  font-weight: 600; font-size: 12px; white-space: nowrap; color: var(--ink);
+  text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff;
+  pointer-events: none;
+}
+.start-marker {
+  background: var(--gold); color: var(--plum); font-weight: 700; font-size: 11px; letter-spacing: .06em;
+  padding: 3px 8px; border-radius: 12px; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); white-space: nowrap;
+}
+.arrow { width: 14px; height: 14px; pointer-events: none; }
+.arrow svg { width: 14px; height: 14px; display: block; }
+.street-label {
+  font-size: 11px; font-weight: 400; color: #7a6a8c; white-space: nowrap; pointer-events: none;
+  text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 2px #fff;
+}
+.poi-label { font-size: 11px; color: #6f8a62; white-space: nowrap; pointer-events: none; text-shadow: 0 0 2px #fff, 0 0 2px #fff; }
+.me-dot { width: 18px; height: 18px; border-radius: 50%; background: #2d7ff9; border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15), 0 0 10px rgba(45,127,249,.6); }
+
+/* ---------- floating button ---------- */
+.fab {
+  position: fixed; right: 14px; bottom: calc(126px + var(--safe-b)); z-index: 1001;
+  width: 50px; height: 50px; border-radius: 50%; border: none;
+  background: var(--paper); color: var(--plum); box-shadow: 0 2px 10px rgba(60,30,90,.3);
+  display: grid; place-items: center;
+}
+.fab svg { width: 26px; height: 26px; }
+.fab.on { background: var(--plum); color: #fff; }
+.fab.wait { animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: .5; } }
+
+/* ---------- toast ---------- */
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(190px + var(--safe-b)); z-index: 1002;
+  background: var(--night); color: #fff; border-radius: 14px; padding: 10px 14px;
+  font-size: 14px; display: flex; gap: 12px; align-items: center; max-width: calc(100% - 28px);
+  box-shadow: 0 4px 16px rgba(0,0,0,.3);
+}
+.toast button { background: var(--gold); color: var(--night); border: none; border-radius: 10px; padding: 6px 10px; font-weight: 600; }
+
+/* ---------- progress ---------- */
+.progress {
+  background: var(--paper); border-top: 1px solid #d6c7ec;
+  padding: 10px 14px calc(10px + var(--safe-b)); z-index: 1000; position: relative;
+}
+.progress-head { display: flex; justify-content: space-between; align-items: baseline; }
+.progress-label { font-family: "Gilda Display", Georgia, serif; font-size: 17px; }
+.progress-count { font-weight: 600; color: var(--plum); font-size: 14px; }
+.progress-track { height: 8px; background: #e8def4; border-radius: 6px; margin: 6px 0 10px; overflow: hidden; }
+.progress-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), #f0c766); border-radius: 6px; transition: width .4s; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-between; gap: 6px; }
+.chips button {
+  width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--gold);
+  background: var(--night); color: #fff; font-weight: 700; font-size: 15px; position: relative;
+}
+.chips button.done { background: var(--gold); color: var(--night); border-color: var(--night); }
+.chips button.done::after { content: "✓"; position: absolute; right: -5px; top: -5px; width: 16px; height: 16px; border-radius: 50%; background: #3f8f5a; color: #fff; font-size: 10px; line-height: 16px; box-shadow: 0 0 0 2px var(--paper); }
+
+/* ---------- sheets ---------- */
+.scrim { position: fixed; inset: 0; background: rgba(30,20,40,.25); z-index: 1003; }
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 1004;
+  background: var(--paper); border-radius: 20px 20px 0 0;
+  padding: 10px 18px calc(18px + var(--safe-b));
+  box-shadow: 0 -6px 24px rgba(60,30,90,.25);
+  transform: translateY(105%); transition: transform .28s ease;
+  max-height: 80vh; overflow-y: auto;
+  max-width: 640px; margin: 0 auto;
+}
+.sheet.open { transform: translateY(0); }
+.sheet-grip { width: 40px; height: 5px; border-radius: 3px; background: #d9cce9; margin: 0 auto 10px; }
+.sheet-close { position: absolute; right: 12px; top: 8px; width: 36px; height: 36px; border: none; background: transparent; font-size: 28px; color: var(--plum); line-height: 1; }
+.sheet-head { display: flex; gap: 14px; align-items: center; margin-bottom: 8px; }
+.badge {
+  width: 52px; height: 52px; flex: none; border-radius: 50%;
+  background: var(--night); color: #fff; font-weight: 700; font-size: 24px;
+  display: grid; place-items: center; border: 3px solid var(--gold);
+}
+.sheet-kicker { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--plum); font-weight: 600; }
+.sheet h2 { font-family: "Gilda Display", Georgia, serif; font-weight: 400; font-size: 26px; margin: 0; line-height: 1.15; }
+.sheet-text { font-size: 17px; margin: 10px 0 4px; line-height: 1.45; }
+.sheet-ref { margin: 0 0 8px; color: var(--plum); font-weight: 600; font-size: 14px; }
+.sheet-where { margin: 0 0 6px; font-size: 14px; color: #5b4b6e; }
+.sheet-where::before { content: "📍 "; }
+.sheet-dist { margin: 0 0 6px; font-size: 14px; color: #5b4b6e; }
+.done-btn {
+  width: 100%; margin: 10px 0 10px; padding: 13px; border-radius: 14px; border: none;
+  background: var(--plum); color: #fff; font-weight: 600; font-size: 16px;
+}
+.done-btn.is-done { background: #e8def4; color: var(--plum); }
+.sheet-nav { display: flex; justify-content: space-between; }
+.sheet-nav button { border: none; background: transparent; color: var(--plum); font-weight: 600; padding: 6px 2px; font-size: 15px; }
+.sheet-nav button:disabled { opacity: .3; }
+
+.info h2 { margin: 4px 0 10px; }
+.howto { padding-left: 18px; margin: 0 0 12px; font-size: 15px; line-height: 1.45; }
+.howto li { margin-bottom: 6px; }
+.howto b { color: var(--plum); }
+.blessing {
+  background: var(--gold); color: #4a3a2a; border-radius: 16px; padding: 14px 16px;
+  font-weight: 700; text-align: center; font-size: 15px; line-height: 1.45;
+}
+.meta { font-size: 12px; color: #6b5b7b; margin: 12px 0 8px; }
+.meta a { color: var(--plum); }
+.reset-btn { border: 1px solid #c9b6e0; background: transparent; color: var(--plum); border-radius: 12px; padding: 8px 12px; font-size: 14px; }
+
+.celebrate .badge { background: var(--gold); color: var(--night); }
+
+@media (min-width: 700px) {
+  .titles p { font-size: 13px; }
+  .chips { justify-content: center; gap: 14px; }
+}
+
+/* names only when zoomed in far enough to avoid overlaps */
+.st-name, .street-label, .poi-label { display: none; }
+.show-names .st-name { display: block; }
+.show-streets .street-label, .show-streets .poi-label { display: block; }
+
+/* smaller markers when zoomed out */
+.small-markers .st-marker { transform: scale(.72); }
+.small-markers .st-marker.active { transform: scale(.9); }
+.small-markers .start-marker { font-size: 9px; padding: 2px 6px; }

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Folge dem Stern – Weihnachtsweg Dackenheim</title>
+  <meta name="description" content="Dein Weg durch die Weihnachtsgeschichte in Dackenheim – Karte mit 7 Stationen und GPS-Standort.">
+  <meta name="theme-color" content="#cbb6e8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Sternenweg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/favicon-64.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <img class="emblem" src="icons/icon-192.png" alt="" width="44" height="44">
+    <div class="titles">
+      <h1>Folge dem Stern</h1>
+      <p>Dein Weg durch die Weihnachtsgeschichte in Dackenheim</p>
+    </div>
+    <button class="icon-btn" id="infoBtn" aria-label="So gehst du">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10.5v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.3" r="1.4" fill="currentColor"/></svg>
+    </button>
+  </header>
+
+  <main id="map" aria-label="Karte des Weihnachtswegs"></main>
+
+  <button class="fab" id="locateBtn" aria-label="Meinen Standort zeigen">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span id="toastText"></span>
+    <button id="toastAction" hidden></button>
+  </div>
+
+  <!-- progress bar -->
+  <footer class="progress" id="progress">
+    <div class="progress-head">
+      <span class="progress-label">Dein Fortschritt</span>
+      <span class="progress-count" id="progressCount">0 von 7</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <ol class="chips" id="chips" aria-label="Stationen"></ol>
+  </footer>
+
+  <!-- station sheet -->
+  <section class="sheet" id="sheet" aria-hidden="true" role="dialog" aria-labelledby="sheetTitle">
+    <div class="sheet-grip"></div>
+    <button class="sheet-close" id="sheetClose" aria-label="Schließen">×</button>
+    <div class="sheet-head">
+      <div class="badge" id="sheetBadge">1</div>
+      <div>
+        <p class="sheet-kicker" id="sheetKicker">Station 1</p>
+        <h2 id="sheetTitle">Die Stille</h2>
+      </div>
+    </div>
+    <p class="sheet-text" id="sheetText"></p>
+    <p class="sheet-ref" id="sheetRef"></p>
+    <p class="sheet-where" id="sheetWhere"></p>
+    <p class="sheet-dist" id="sheetDist" hidden></p>
+    <button class="done-btn" id="doneBtn">Station erledigt</button>
+    <div class="sheet-nav">
+      <button id="prevBtn">‹ Vorige</button>
+      <button id="nextBtn">Nächste ›</button>
+    </div>
+  </section>
+
+  <!-- info sheet -->
+  <section class="sheet info" id="infoSheet" aria-hidden="true" role="dialog" aria-labelledby="infoTitle">
+    <div class="sheet-grip"></div>
+    <button class="sheet-close" id="infoClose" aria-label="Schließen">×</button>
+    <h2 id="infoTitle">So gehst du</h2>
+    <ul class="howto">
+      <li><b>Start:</b> Platz südöstlich der katholischen Kirche.</li>
+      <li><b>Weg:</b> Folge der lila Linie und den goldenen Pfeilen von Station zu Station – der Stern weist dir den Weg.</li>
+      <li><b>Station 5:</b> Die Friedhofstraße hinaus und danach auf demselben Weg zurück.</li>
+      <li><b>Ziel:</b> Station 7 – Die Geburt.</li>
+      <li>Tippe auf eine Nummer, um zu lesen, was dich dort erwartet. Hake Stationen ab, unten siehst du deinen Fortschritt.</li>
+      <li>An jeder Station gibt es einen Ausdruck der Weihnachtsgeschichte in kindgerechter Sprache zum Mitnehmen, auch kleine Rätsel sind dabei. An manchen Stationen stehen kleine Geschenke bereit, die die Kinder und Jugendlichen im Kindergottesdienst gebastelt haben.</li>
+    </ul>
+    <div class="blessing">Gott segne dich auf deinem Weg. Er gebe dir Licht für den nächsten Schritt, Ruhe für dein Herz und Frieden für dein Zuhause. Amen.</div>
+    <p class="meta"><span id="routeLen"></span> · Kartengrundlage: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL)</p>
+    <button class="reset-btn" id="resetBtn">Fortschritt zurücksetzen</button>
+  </section>
+
+  <div class="scrim" id="scrim" hidden></div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
